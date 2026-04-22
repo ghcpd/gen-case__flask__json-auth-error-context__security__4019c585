@@ -216,11 +216,6 @@ class Request(RequestBase):
             if current_app and current_app.debug:
                 raise
 
-            # Provide structured error context for JSON API consumers
-            # so they can diagnose malformed request payloads.
-            if self.is_json:
-                raise BadRequest(ebr.description) from ebr
-
             raise BadRequest() from ebr
 
     @property
