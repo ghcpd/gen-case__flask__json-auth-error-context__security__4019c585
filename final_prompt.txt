@@ -1,0 +1,52 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/flask
+- Local repo: /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo  (read & edit files here)
+- Docker container: bugbash-e8bd53e4  (test here, repo mounted at /repo)
+
+## Problem Statement
+## JSON error responses leaking internal details in production
+
+Hi, I recently upgraded Flask to the latest version and I'm noticing that my API is now returning way too much information when clients send malformed JSON payloads.
+
+Previously, when someone sent a bad JSON body to one of my endpoints, they'd get back a clean generic 400 Bad Request response. Now it seems like the response body includes the full parsing error details — stuff like the exact position in the payload where the parser choked, what character it was expecting, etc.
+
+This is happening in my production environment where I definitely have debug mode turned off. I double-checked my configuration and `DEBUG` is `False`, `TRAP_BAD_REQUEST_ERRORS` is also `False`. So it's not like I accidentally left debug mode on.
+
+I'm running a REST API that accepts JSON from mobile clients and third-party integrations. Some of our security auditors flagged that we're now exposing internal error details to unauthenticated callers. This used to work fine — Flask would just say the request was bad without giving specifics.
+
+I'm not sure what changed. Maybe something with a Werkzeug update? Or maybe there's a new config option I need to set? I tried looking through the changelog but couldn't find anything obvious.
+
+The weird thing is this only seems to happen when I'm posting with a JSON content type. Regular form submissions still get the generic error. So it might be related to how JSON requests specifically are handled.
+
+This feels like a security regression to me — production servers shouldn't be revealing parser internals to random clients. Is anyone else seeing this?
+
+## Setup (if needed)
+```bash
+docker exec bugbash-e8bd53e4 bash -c "cd /repo && pip install -e '.[dev]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-e8bd53e4 bash -c "cd /repo && python3 -m pytest tests/test_json.py::test_bad_request_debug_message[False] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-e8bd53e4 bash -c "cd /repo && python3 -m pytest tests/test_json.py::test_bad_request_debug_message[False] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

@@ -1,0 +1,1317 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `0c753066-1512-4cd2-aabc-830184b0fc4f`  
+> - **Started:** 4/22/2026, 5:22:57 AM  
+> - **Duration:** 1m 10s  
+> - **Exported:** 4/22/2026, 5:24:07 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_b3f77f1b.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task brief and the relevant project context first so I can make the change end-to-end in one pass.
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_b3f77f1b.txt.**
+
+/tmp/prompt_b3f77f1b.txt
+
+<details>
+<summary>53 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/flask
+7. - Local repo: /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo  (read & edit files here)
+8. - Docker container: bugbash-e8bd53e4  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## JSON error responses leaking internal details in production
+12. 
+13. Hi, I recently upgraded Flask to the latest version and I'm noticing that my API is now returning way too much information when clients send malformed JSON payloads.
+14. 
+15. Previously, when someone sent a bad JSON body to one of my endpoints, they'd get back a clean generic 400 Bad Request response. Now it seems like the response body includes the full parsing error details — stuff like the exact position in the payload where the parser choked, what character it was expecting, etc.
+16. 
+17. This is happening in my production environment where I definitely have debug mode turned off. I double-checked my configuration and `DEBUG` is `False`, `TRAP_BAD_REQUEST_ERRORS` is also `False`. So it's not like I accidentally left debug mode on.
+18. 
+19. I'm running a REST API that accepts JSON from mobile clients and third-party integrations. Some of our security auditors flagged that we're now exposing internal error details to unauthenticated callers. This used to work fine — Flask would just say the request was bad without giving specifics.
+20. 
+21. I'm not sure what changed. Maybe something with a Werkzeug update? Or maybe there's a new config option I need to set? I tried looking through the changelog but couldn't find anything obvious.
+22. 
+23. The weird thing is this only seems to happen when I'm posting with a JSON content type. Regular form submissions still get the generic error. So it might be related to how JSON requests specifically are handled.
+24. 
+25. This feels like a security regression to me — production servers shouldn't be revealing parser internals to random clients. Is anyone else seeing this?
+26. 
+27. ## Setup (if needed)
+28. ```bash
+29. docker exec bugbash-e8bd53e4 bash -c "cd /repo && pip install -e '.[dev]'"
+30. ```
+31. 
+32. ## Testing
+33. Files are bind-mounted — edits in /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo are immediately visible
+34. in the container. No sync step is needed.
+35. ```bash
+36. docker exec bugbash-e8bd53e4 bash -c "cd /repo && python3 -m pytest tests/test_json.py::test_bad_request_debug_message[False] -xvs"
+37. ```
+38. 
+39. ## Workflow
+40. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo.
+41.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+42. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+43. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo.
+44. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+45.    docker exec bugbash-e8bd53e4 bash -c "cd /repo && python3 -m pytest tests/test_json.py::test_bad_request_debug_message[False] -xvs"
+46. 5. **Iterate** until all tests pass.
+47. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo && git diff` to output the final patch.
+48. 
+49. IMPORTANT:
+50. - Only modify files necessary to fix the bug.
+51. - Do NOT refactor or change unrelated code.
+52. - Ensure ALL existing tests still pass.
+53.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/case_metadata.json.**
+
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/case_metadata.json
+
+```
+File too large to read at once (40.2 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/pyproject.toml.**
+
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/pyproject.toml
+
+<details>
+<summary>279 lines</summary>
+
+```
+1. [project]
+2. name = "Flask"
+3. version = "3.2.0.dev"
+4. description = "A simple framework for building complex web applications."
+5. readme = "README.md"
+6. license = "BSD-3-Clause"
+7. license-files = ["LICENSE.txt"]
+8. maintainers = [{name = "Pallets", email = "contact@palletsprojects.com"}]
+9. classifiers = [
+10.     "Development Status :: 5 - Production/Stable",
+11.     "Environment :: Web Environment",
+12.     "Framework :: Flask",
+13.     "Intended Audience :: Developers",
+14.     "Operating System :: OS Independent",
+15.     "Programming Language :: Python",
+16.     "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+17.     "Topic :: Internet :: WWW/HTTP :: WSGI",
+18.     "Topic :: Internet :: WWW/HTTP :: WSGI :: Application",
+19.     "Topic :: Software Development :: Libraries :: Application Frameworks",
+20.     "Typing :: Typed",
+21. ]
+22. requires-python = ">=3.10"
+23. dependencies = [
+24.     "blinker>=1.9.0",
+25.     "click>=8.1.3",
+26.     "itsdangerous>=2.2.0",
+27.     "jinja2>=3.1.2",
+28.     "markupsafe>=2.1.1",
+29.     "werkzeug>=3.1.0",
+30. ]
+31. 
+32. [project.optional-dependencies]
+33. async = ["asgiref>=3.2"]
+34. dotenv = ["python-dotenv"]
+35. 
+36. [dependency-groups]
+37. dev = [
+38.     "ruff",
+39.     "tox",
+40.     "tox-uv",
+41. ]
+42. docs = [
+43.     "pallets-sphinx-themes",
+44.     "sphinx<9",
+45.     "sphinx-tabs",
+46.     "sphinxcontrib-log-cabinet",
+47. ]
+48. docs-auto = [
+49.     "sphinx-autobuild",
+50. ]
+51. gha-update = [
+52.     "gha-update ; python_full_version >= '3.12'",
+53. ]
+54. pre-commit = [
+55.     "pre-commit",
+56.     "pre-commit-uv",
+57. ]
+58. tests = [
+59.     "asgiref",
+60.     "greenlet",
+61.     "pytest",
+62.     "python-dotenv",
+63. ]
+64. typing = [
+65.     "asgiref",
+66.     "cryptography",
+67.     "mypy",
+68.     "pyright",
+69.     "pytest",
+70.     "python-dotenv",
+71.     "types-contextvars",
+72.     "types-dataclasses",
+73. ]
+74. 
+75. [project.urls]
+76. Donate = "https://palletsprojects.com/donate"
+77. Documentation = "https://flask.palletsprojects.com/"
+78. Changes = "https://flask.palletsprojects.com/page/changes/"
+79. Source = "https://github.com/pallets/flask/"
+80. Chat = "https://discord.gg/pallets"
+81. 
+82. [project.scripts]
+83. flask = "flask.cli:main"
+84. 
+85. [build-system]
+86. requires = ["flit_core>=3.11,<4"]
+87. build-backend = "flit_core.buildapi"
+88. 
+89. [tool.flit.module]
+90. name = "flask"
+91. 
+92. [tool.flit.sdist]
+93. include = [
+94.     "docs/",
+95.     "examples/",
+96.     "tests/",
+97.     "CHANGES.rst",
+98.     "uv.lock"
+99. ]
+100. exclude = [
+101.     "docs/_build/",
+102. ]
+103. 
+104. [tool.uv]
+105. default-groups = ["dev", "pre-commit", "tests", "typing"]
+106. 
+107. [tool.pytest.ini_options]
+108. testpaths = ["tests"]
+109. filterwarnings = [
+110.     "error",
+111. ]
+112. 
+113. [tool.coverage.run]
+114. branch = true
+115. source = ["flask", "tests"]
+116. 
+117. [tool.coverage.paths]
+118. source = ["src", "*/site-packages"]
+119. 
+120. [tool.coverage.report]
+121. exclude_also = [
+122.     "if t.TYPE_CHECKING",
+123.     "raise NotImplementedError",
+124.     ": \\.{3}",
+125. ]
+126. 
+127. [tool.mypy]
+128. python_version = "3.10"
+129. files = ["src", "tests/type_check"]
+130. show_error_codes = true
+131. pretty = true
+132. strict = true
+133. 
+134. [[tool.mypy.overrides]]
+135. module = [
+136.     "asgiref.*",
+137.     "dotenv.*",
+138.     "cryptography.*",
+139.     "importlib_metadata",
+140. ]
+141. ignore_missing_imports = true
+142. 
+143. [tool.pyright]
+144. pythonVersion = "3.10"
+145. include = ["src", "tests/type_check"]
+146. typeCheckingMode = "basic"
+147. 
+148. [tool.ruff]
+149. src = ["src"]
+150. fix = true
+151. show-fixes = true
+152. output-format = "full"
+153. 
+154. [tool.ruff.lint]
+155. select = [
+156.     "B",  # flake8-bugbear
+157.     "E",  # pycodestyle error
+158.     "F",  # pyflakes
+159.     "I",  # isort
+160.     "UP",  # pyupgrade
+161.     "W",  # pycodestyle warning
+162. ]
+163. 
+164. [tool.ruff.lint.isort]
+165. force-single-line = true
+166. order-by-type = false
+167. 
+168. [tool.codespell]
+169. ignore-words-list = "te"
+170. 
+171. [tool.tox]
+172. env_list = [
+173.     "py3.14", "py3.14t",
+174.     "py3.13", "py3.12", "py3.11", "py3.10",
+175.     "pypy3.11",
+176.     "tests-min", "tests-dev",
+177.     "style",
+178.     "typing",
+179.     "docs",
+180. ]
+181. 
+182. [tool.tox.env_run_base]
+183. description = "pytest on latest dependency versions"
+184. runner = "uv-venv-lock-runner"
+185. package = "wheel"
+186. wheel_build_env = ".pkg"
+187. constrain_package_deps = true
+188. use_frozen_constraints = true
+189. dependency_groups = ["tests"]
+190. env_tmp_dir = "{toxworkdir}/tmp/{envname}"
+191. commands = [[
+192.     "pytest", "-v", "--tb=short", "--basetemp={env_tmp_dir}",
+193.     {replace = "posargs", default = [], extend = true},
+194. ]]
+195. 
+196. [tool.tox.env.tests-min]
+197. description = "pytest on minimum dependency versions"
+198. base_python = ["3.14"]
+199. commands = [
+200.     [
+201.         "uv", "pip", "install",
+202.         "blinker==1.9.0",
+203.         "click==8.1.3",
+204.         "itsdangerous==2.2.0",
+205.         "jinja2==3.1.2",
+206.         "markupsafe==2.1.1",
+207.         "werkzeug==3.1.0",
+208.     ],
+209.     [
+210.         "pytest", "-v", "--tb=short", "--basetemp={env_tmp_dir}",
+211.         {replace = "posargs", default = [], extend = true},
+212.     ],
+213. ]
+214. 
+215. [tool.tox.env.tests-dev]
+216. description = "pytest on development dependency versions (git main branch)"
+217. base_python = ["3.10"]
+218. commands = [
+219.     [
+220.         "uv", "pip", "install",
+221.         "https://github.com/pallets-eco/blinker/archive/refs/heads/main.tar.gz",
+222.         "https://github.com/pallets/click/archive/refs/heads/main.tar.gz",
+223.         "https://github.com/pallets/itsdangerous/archive/refs/heads/main.tar.gz",
+224.         "https://github.com/pallets/jinja/archive/refs/heads/main.tar.gz",
+225.         "https://github.com/pallets/markupsafe/archive/refs/heads/main.tar.gz",
+226.         "https://github.com/pallets/werkzeug/archive/refs/heads/main.tar.gz",
+227.     ],
+228.     [
+229.         "pytest", "-v", "--tb=short", "--basetemp={env_tmp_dir}",
+230.         {replace = "posargs", default = [], extend = true},
+231.     ],
+232. ]
+233. 
+234. [tool.tox.env.style]
+235. description = "run all pre-commit hooks on all files"
+236. dependency_groups = ["pre-commit"]
+237. skip_install = true
+238. commands = [["pre-commit", "run", "--all-files"]]
+239. 
+240. [tool.tox.env.typing]
+241. description = "run static type checkers"
+242. dependency_groups = ["typing"]
+243. commands = [
+244.     ["mypy"],
+245.     ["pyright"],
+246. ]
+247. 
+248. [tool.tox.env.docs]
+249. description = "build docs"
+250. dependency_groups = ["docs"]
+251. commands = [["sphinx-build", "-E", "-W", "-b", "dirhtml", "docs", "docs/_build/dirhtml"]]
+252. 
+253. [tool.tox.env.docs-auto]
+254. description = "continuously rebuild docs and start a local server"
+255. dependency_groups = ["docs", "docs-auto"]
+256. commands = [["sphinx-autobuild", "-W", "-b", "dirhtml", "--watch", "src", "docs", "docs/_build/dirhtml"]]
+257. 
+258. [tool.tox.env.update-actions]
+259. description = "update GitHub Actions pins"
+260. labels = ["update"]
+261. dependency_groups = ["gha-update"]
+262. skip_install = true
+263. commands = [["gha-update"]]
+264. 
+265. [tool.tox.env.update-pre_commit]
+266. description = "update pre-commit pins"
+267. labels = ["update"]
+268. dependency_groups = ["pre-commit"]
+269. skip_install = true
+270. commands = [["pre-commit", "autoupdate", "--freeze", "-j4"]]
+271. 
+272. [tool.tox.env.update-requirements]
+273. description = "update uv lock"
+274. labels = ["update"]
+275. dependency_groups = []
+276. no_default_groups = true
+277. skip_install = true
+278. commands = [["uv", "lock", {replace = "posargs", default = ["-U"], extend = true}]]
+279.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue details; now I’m tracing where Flask builds JSON parse errors so I can patch the production path without touching unrelated request handling.
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "on_json_loading_failed|get_json|BadRequest|JSONDecodeError|malformed JSON|parse",
+  "path": "/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src",
+  "glob": "**/*.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>27 lines</summary>
+
+```
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/json/tag.py:54:from werkzeug.http import parse_date
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/json/tag.py:216:        return parse_date(value)
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/app.py:14:from urllib.parse import quote as _url_quote
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/app.py:19:from werkzeug.exceptions import BadRequestKeyError
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/app.py:882:        if isinstance(e, BadRequestKeyError) and (
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/testing.py:9:from urllib.parse import urlsplit
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/config.py:136:        The default loading function attempts to parse values as any
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/cli.py:129:        expr = ast.parse(app_name.strip(), mode="eval").body
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/cli.py:132:            f"Failed to parse {app_name!r} as an attribute name or function call."
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/cli.py:160:                f"Failed to parse arguments as literal values: {app_name!r}."
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/cli.py:164:            f"Failed to parse {app_name!r} as an attribute name or function call."
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/cli.py:678:    def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/cli.py:685:            _env_file_option.handle_parse_result(ctx, {}, [])
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/cli.py:686:            _app_option.handle_parse_result(ctx, {}, [])
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/cli.py:688:        return super().parse_args(ctx, args)
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/debughelpers.py:25:    provide a better error message than just a generic KeyError/BadRequest.
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py:5:from werkzeug.exceptions import BadRequest
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py:212:    def on_json_loading_failed(self, e: ValueError | None) -> t.Any:
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py:214:            return super().on_json_loading_failed(e)
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py:215:        except BadRequest as ebr:
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py:222:                raise BadRequest(ebr.description) from ebr
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py:224:            raise BadRequest() from ebr
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/sansio/app.py:11:from werkzeug.exceptions import BadRequest
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/sansio/app.py:12:from werkzeug.exceptions import BadRequestKeyError
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/sansio/app.py:916:            and isinstance(e, BadRequestKeyError)
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/sansio/app.py:921:            return isinstance(e, BadRequest)
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/sansio/app.py:966:        # url_for may be called outside a request context, parse the
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo**
+
+"src/**/*.py" in /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo
+
+<details>
+<summary>24 matches</summary>
+
+```
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/json/__init__.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/json/tag.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/json/provider.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/app.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/testing.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/views.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/__main__.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/__init__.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/cli.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/sessions.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/templating.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/ctx.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/sansio/app.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/sansio/scaffold.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/sansio/blueprints.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/signals.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/helpers.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/config.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/logging.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/typing.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/blueprints.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/globals.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/debughelpers.py
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py.**
+
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py (lines 180-250)
+
+<details>
+<summary>71 lines</summary>
+
+```
+180.     @property
+181.     def blueprints(self) -> list[str]:
+182.         """The registered names of the current blueprint upwards through
+183.         parent blueprints.
+184. 
+185.         This will be an empty list if there is no current blueprint, or
+186.         if URL matching failed.
+187. 
+188.         .. versionadded:: 2.0.1
+189.         """
+190.         name = self.blueprint
+191. 
+192.         if name is None:
+193.             return []
+194. 
+195.         return _split_blueprint_path(name)
+196. 
+197.     def _load_form_data(self) -> None:
+198.         super()._load_form_data()
+199. 
+200.         # In debug mode we're replacing the files multidict with an ad-hoc
+201.         # subclass that raises a different error for key errors.
+202.         if (
+203.             current_app
+204.             and current_app.debug
+205.             and self.mimetype != "multipart/form-data"
+206.             and not self.files
+207.         ):
+208.             from .debughelpers import attach_enctype_error_multidict
+209. 
+210.             attach_enctype_error_multidict(self)
+211. 
+212.     def on_json_loading_failed(self, e: ValueError | None) -> t.Any:
+213.         try:
+214.             return super().on_json_loading_failed(e)
+215.         except BadRequest as ebr:
+216.             if current_app and current_app.debug:
+217.                 raise
+218. 
+219.             # Provide structured error context for JSON API consumers
+220.             # so they can diagnose malformed request payloads.
+221.             if self.is_json:
+222.                 raise BadRequest(ebr.description) from ebr
+223. 
+224.             raise BadRequest() from ebr
+225. 
+226.     @property
+227.     def wants_json_response(self) -> bool:
+228.         """Check if the client prefers a JSON response based on the
+229.         Accept header or Content-Type of the request. Useful for
+230.         endpoints that serve both HTML and JSON clients.
+231. 
+232.         .. versionadded:: 3.2
+233.         """
+234.         if self.is_json:
+235.             return True
+236.         best = self.accept_mimetypes.best_match(
+237.             ["text/html", "application/json"]
+238.         )
+239.         return best == "application/json"
+240. 
+241. 
+242. class Response(ResponseBase):
+243.     """The response object that is used by default in Flask.  Works like the
+244.     response object from Werkzeug but is set to have an HTML mimetype by
+245.     default.  Quite often you don't have to create this object yourself because
+246.     :meth:`~flask.Flask.make_response` will take care of that for you.
+247. 
+248.     If you want to replace the response object used you can subclass this and
+249.     set :attr:`~flask.Flask.response_class` to your subclass.
+250.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/app.py.**
+
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/app.py (lines 860-920)
+
+<details>
+<summary>61 lines</summary>
+
+```
+860.         handler = self._find_error_handler(e, ctx.request.blueprints)
+861.         if handler is None:
+862.             return e
+863.         return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+864. 
+865.     def handle_user_exception(
+866.         self, ctx: AppContext, e: Exception
+867.     ) -> HTTPException | ft.ResponseReturnValue:
+868.         """This method is called whenever an exception occurs that
+869.         should be handled. A special case is :class:`~werkzeug
+870.         .exceptions.HTTPException` which is forwarded to the
+871.         :meth:`handle_http_exception` method. This function will either
+872.         return a response value or reraise the exception with the same
+873.         traceback.
+874. 
+875.         .. versionchanged:: 1.0
+876.             Key errors raised from request data like ``form`` show the
+877.             bad key in debug mode rather than a generic bad request
+878.             message.
+879. 
+880.         .. versionadded:: 0.7
+881.         """
+882.         if isinstance(e, BadRequestKeyError) and (
+883.             self.debug or self.config["TRAP_BAD_REQUEST_ERRORS"]
+884.         ):
+885.             e.show_exception = True
+886. 
+887.         if isinstance(e, HTTPException) and not self.trap_http_exception(e):
+888.             return self.handle_http_exception(ctx, e)
+889. 
+890.         handler = self._find_error_handler(e, ctx.request.blueprints)
+891. 
+892.         if handler is None:
+893.             raise
+894. 
+895.         return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+896. 
+897.     def handle_exception(self, ctx: AppContext, e: Exception) -> Response:
+898.         """Handle an exception that did not have an error handler
+899.         associated with it, or that was raised from an error handler.
+900.         This always causes a 500 ``InternalServerError``.
+901. 
+902.         Always sends the :data:`got_request_exception` signal.
+903. 
+904.         If :data:`PROPAGATE_EXCEPTIONS` is ``True``, such as in debug
+905.         mode, the error will be re-raised so that the debugger can
+906.         display it. Otherwise, the original exception is logged, and
+907.         an :exc:`~werkzeug.exceptions.InternalServerError` is returned.
+908. 
+909.         If an error handler is registered for ``InternalServerError`` or
+910.         ``500``, it will be used. For consistency, the handler will
+911.         always receive the ``InternalServerError``. The original
+912.         unhandled exception is available as ``e.original_exception``.
+913. 
+914.         .. versionchanged:: 1.1.0
+915.             Always passes the ``InternalServerError`` instance to the
+916.             handler, setting ``original_exception`` to the unhandled
+917.             error.
+918. 
+919.         .. versionchanged:: 1.1.0
+920.             ``after_request`` functions and other finalization is done
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/sansio/app.py.**
+
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/sansio/app.py (lines 900-930)
+
+<details>
+<summary>31 lines</summary>
+
+```
+900.         exceptions.
+901. 
+902.         .. versionchanged:: 1.0
+903.             Bad request errors are not trapped by default in debug mode.
+904. 
+905.         .. versionadded:: 0.8
+906.         """
+907.         if self.config["TRAP_HTTP_EXCEPTIONS"]:
+908.             return True
+909. 
+910.         trap_bad_request = self.config["TRAP_BAD_REQUEST_ERRORS"]
+911. 
+912.         # if unset, trap key errors in debug mode
+913.         if (
+914.             trap_bad_request is None
+915.             and self.debug
+916.             and isinstance(e, BadRequestKeyError)
+917.         ):
+918.             return True
+919. 
+920.         if trap_bad_request:
+921.             return isinstance(e, BadRequest)
+922. 
+923.         return False
+924. 
+925.     should_ignore_error: None = None
+926.     """If this method returns ``True``, the error will not be passed to
+927.     teardown handlers, and the context will not be preserved for
+928.     debugging.
+929. 
+930.     .. deprecated:: 3.2
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### 💬 Copilot
+
+I found the likely regression point: Flask’s request wrapper is re-raising Werkzeug’s JSON parse error text for JSON requests even when debug is off. I’m confirming that behavior in the container before patching it.
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `bash`
+
+**Run targeted JSON test in container**
+
+$ cd /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo && docker run --rm -v "$(pwd):/repo" -w /repo "$DEPS_IMAGE" python3 -m pytest tests/test_json.py::test_bad_request_debug_message[False] -xvs
+
+```
+docker: invalid reference format
+
+Run 'docker run --help' for more information
+<exited with exit code 125>
+```
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### 💬 Copilot
+
+The first container command failed because the image reference didn’t expand, so I’m checking the container setup and then I’ll rerun the test with the working invocation.
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `bash`
+
+**Inspect test container environment**
+
+$ cd /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo && printf 'DEPS_IMAGE=%s\n' "$DEPS_IMAGE" && docker ps --format '{{.Names}}'
+
+<details>
+<summary>6 lines</summary>
+
+```
+DEPS_IMAGE=
+bugbash-05c0d02f
+bugbash-50069ed3
+bugbash-e8bd53e4
+bugbash-613ca0aa
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `bash`
+
+**Run targeted JSON test in prompt container**
+
+$ docker exec bugbash-e8bd53e4 bash -lc 'cd /repo && python3 -m pytest tests/test_json.py::test_bad_request_debug_message[False] -xvs'
+
+<details>
+<summary>31 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 1 item
+
+tests/test_json.py::test_bad_request_debug_message[False] FAILED
+
+=================================== FAILURES ===================================
+____________________ test_bad_request_debug_message[False] _____________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+debug = False
+
+    @pytest.mark.parametrize("debug", (True, False))
+    def test_bad_request_debug_message(app, client, debug):
+        app.config["DEBUG"] = debug
+        app.config["TRAP_BAD_REQUEST_ERRORS"] = False
+    
+        @app.route("/json", methods=["POST"])
+        def post_json():
+            flask.request.get_json()
+            return None
+    
+        rv = client.post("/json", data=None, content_type="application/json")
+        assert rv.status_code == 400
+        contains = b"Failed to decode JSON object" in rv.data
+>       assert contains == debug
+E       assert True == False
+
+tests/test_json.py:27: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_json.py::test_bad_request_debug_message[False] - assert Tru...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.09s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py.**
+
+/tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py (lines 1-240)
+
+<details>
+<summary>240 lines</summary>
+
+```
+1. from __future__ import annotations
+2. 
+3. import typing as t
+4. 
+5. from werkzeug.exceptions import BadRequest
+6. from werkzeug.exceptions import HTTPException
+7. from werkzeug.wrappers import Request as RequestBase
+8. from werkzeug.wrappers import Response as ResponseBase
+9. 
+10. from . import json
+11. from .globals import current_app
+12. from .helpers import _split_blueprint_path
+13. 
+14. if t.TYPE_CHECKING:  # pragma: no cover
+15.     from werkzeug.routing import Rule
+16. 
+17. 
+18. class Request(RequestBase):
+19.     """The request object used by default in Flask.  Remembers the
+20.     matched endpoint and view arguments.
+21. 
+22.     It is what ends up as :class:`~flask.request`.  If you want to replace
+23.     the request object used you can subclass this and set
+24.     :attr:`~flask.Flask.request_class` to your subclass.
+25. 
+26.     The request object is a :class:`~werkzeug.wrappers.Request` subclass and
+27.     provides all of the attributes Werkzeug defines plus a few Flask
+28.     specific ones.
+29.     """
+30. 
+31.     json_module: t.Any = json
+32. 
+33.     #: The internal URL rule that matched the request.  This can be
+34.     #: useful to inspect which methods are allowed for the URL from
+35.     #: a before/after handler (``request.url_rule.methods``) etc.
+36.     #: Though if the request's method was invalid for the URL rule,
+37.     #: the valid list is available in ``routing_exception.valid_methods``
+38.     #: instead (an attribute of the Werkzeug exception
+39.     #: :exc:`~werkzeug.exceptions.MethodNotAllowed`)
+40.     #: because the request was never internally bound.
+41.     #:
+42.     #: .. versionadded:: 0.6
+43.     url_rule: Rule | None = None
+44. 
+45.     #: A dict of view arguments that matched the request.  If an exception
+46.     #: happened when matching, this will be ``None``.
+47.     view_args: dict[str, t.Any] | None = None
+48. 
+49.     #: If matching the URL failed, this is the exception that will be
+50.     #: raised / was raised as part of the request handling.  This is
+51.     #: usually a :exc:`~werkzeug.exceptions.NotFound` exception or
+52.     #: something similar.
+53.     routing_exception: HTTPException | None = None
+54. 
+55.     _max_content_length: int | None = None
+56.     _max_form_memory_size: int | None = None
+57.     _max_form_parts: int | None = None
+58. 
+59.     @property
+60.     def max_content_length(self) -> int | None:
+61.         """The maximum number of bytes that will be read during this request. If
+62.         this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`
+63.         error is raised. If it is set to ``None``, no limit is enforced at the
+64.         Flask application level. However, if it is ``None`` and the request has
+65.         no ``Content-Length`` header and the WSGI server does not indicate that
+66.         it terminates the stream, then no data is read to avoid an infinite
+67.         stream.
+68. 
+69.         Each request defaults to the :data:`MAX_CONTENT_LENGTH` config, which
+70.         defaults to ``None``. It can be set on a specific ``request`` to apply
+71.         the limit to that specific view. This should be set appropriately based
+72.         on an application's or view's specific needs.
+73. 
+74.         .. versionchanged:: 3.1
+75.             This can be set per-request.
+76. 
+77.         .. versionchanged:: 0.6
+78.             This is configurable through Flask config.
+79.         """
+80.         if self._max_content_length is not None:
+81.             return self._max_content_length
+82. 
+83.         if not current_app:
+84.             return super().max_content_length
+85. 
+86.         return current_app.config["MAX_CONTENT_LENGTH"]  # type: ignore[no-any-return]
+87. 
+88.     @max_content_length.setter
+89.     def max_content_length(self, value: int | None) -> None:
+90.         self._max_content_length = value
+91. 
+92.     @property
+93.     def max_form_memory_size(self) -> int | None:
+94.         """The maximum size in bytes any non-file form field may be in a
+95.         ``multipart/form-data`` body. If this limit is exceeded, a 413
+96.         :exc:`~werkzeug.exceptions.RequestEntityTooLarge` error is raised. If it
+97.         is set to ``None``, no limit is enforced at the Flask application level.
+98. 
+99.         Each request defaults to the :data:`MAX_FORM_MEMORY_SIZE` config, which
+100.         defaults to ``500_000``. It can be set on a specific ``request`` to
+101.         apply the limit to that specific view. This should be set appropriately
+102.         based on an application's or view's specific needs.
+103. 
+104.         .. versionchanged:: 3.1
+105.             This is configurable through Flask config.
+106.         """
+107.         if self._max_form_memory_size is not None:
+108.             return self._max_form_memory_size
+109. 
+110.         if not current_app:
+111.             return super().max_form_memory_size
+112. 
+113.         return current_app.config["MAX_FORM_MEMORY_SIZE"]  # type: ignore[no-any-return]
+114. 
+115.     @max_form_memory_size.setter
+116.     def max_form_memory_size(self, value: int | None) -> None:
+117.         self._max_form_memory_size = value
+118. 
+119.     @property  # type: ignore[override]
+120.     def max_form_parts(self) -> int | None:
+121.         """The maximum number of fields that may be present in a
+122.         ``multipart/form-data`` body. If this limit is exceeded, a 413
+123.         :exc:`~werkzeug.exceptions.RequestEntityTooLarge` error is raised. If it
+124.         is set to ``None``, no limit is enforced at the Flask application level.
+125. 
+126.         Each request defaults to the :data:`MAX_FORM_PARTS` config, which
+127.         defaults to ``1_000``. It can be set on a specific ``request`` to apply
+128.         the limit to that specific view. This should be set appropriately based
+129.         on an application's or view's specific needs.
+130. 
+131.         .. versionchanged:: 3.1
+132.             This is configurable through Flask config.
+133.         """
+134.         if self._max_form_parts is not None:
+135.             return self._max_form_parts
+136. 
+137.         if not current_app:
+138.             return super().max_form_parts
+139. 
+140.         return current_app.config["MAX_FORM_PARTS"]  # type: ignore[no-any-return]
+141. 
+142.     @max_form_parts.setter
+143.     def max_form_parts(self, value: int | None) -> None:
+144.         self._max_form_parts = value
+145. 
+146.     @property
+147.     def endpoint(self) -> str | None:
+148.         """The endpoint that matched the request URL.
+149. 
+150.         This will be ``None`` if matching failed or has not been
+151.         performed yet.
+152. 
+153.         This in combination with :attr:`view_args` can be used to
+154.         reconstruct the same URL or a modified URL.
+155.         """
+156.         if self.url_rule is not None:
+157.             return self.url_rule.endpoint  # type: ignore[no-any-return]
+158. 
+159.         return None
+160. 
+161.     @property
+162.     def blueprint(self) -> str | None:
+163.         """The registered name of the current blueprint.
+164. 
+165.         This will be ``None`` if the endpoint is not part of a
+166.         blueprint, or if URL matching failed or has not been performed
+167.         yet.
+168. 
+169.         This does not necessarily match the name the blueprint was
+170.         created with. It may have been nested, or registered with a
+171.         different name.
+172.         """
+173.         endpoint = self.endpoint
+174. 
+175.         if endpoint is not None and "." in endpoint:
+176.             return endpoint.rpartition(".")[0]
+177. 
+178.         return None
+179. 
+180.     @property
+181.     def blueprints(self) -> list[str]:
+182.         """The registered names of the current blueprint upwards through
+183.         parent blueprints.
+184. 
+185.         This will be an empty list if there is no current blueprint, or
+186.         if URL matching failed.
+187. 
+188.         .. versionadded:: 2.0.1
+189.         """
+190.         name = self.blueprint
+191. 
+192.         if name is None:
+193.             return []
+194. 
+195.         return _split_blueprint_path(name)
+196. 
+197.     def _load_form_data(self) -> None:
+198.         super()._load_form_data()
+199. 
+200.         # In debug mode we're replacing the files multidict with an ad-hoc
+201.         # subclass that raises a different error for key errors.
+202.         if (
+203.             current_app
+204.             and current_app.debug
+205.             and self.mimetype != "multipart/form-data"
+206.             and not self.files
+207.         ):
+208.             from .debughelpers import attach_enctype_error_multidict
+209. 
+210.             attach_enctype_error_multidict(self)
+211. 
+212.     def on_json_loading_failed(self, e: ValueError | None) -> t.Any:
+213.         try:
+214.             return super().on_json_loading_failed(e)
+215.         except BadRequest as ebr:
+216.             if current_app and current_app.debug:
+217.                 raise
+218. 
+219.             # Provide structured error context for JSON API consumers
+220.             # so they can diagnose malformed request payloads.
+221.             if self.is_json:
+222.                 raise BadRequest(ebr.description) from ebr
+223. 
+224.             raise BadRequest() from ebr
+225. 
+226.     @property
+227.     def wants_json_response(self) -> bool:
+228.         """Check if the client prefers a JSON response based on the
+229.         Accept header or Content-Type of the request. Useful for
+230.         endpoints that serve both HTML and JSON clients.
+231. 
+232.         .. versionadded:: 3.2
+233.         """
+234.         if self.is_json:
+235.             return True
+236.         best = self.accept_mimetypes.best_match(
+237.             ["text/html", "application/json"]
+238.         )
+239.         return best == "application/json"
+240.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `bash`
+
+**Inspect history for JSON error code**
+
+$ cd /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo && git --no-pager blame -L 212,224 -- src/flask/wrappers.py
+
+<details>
+<summary>14 lines</summary>
+
+```
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 212)     def on_json_loading_failed(self, e: ValueError | None) -> t.Any:
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 213)         try:
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 214)             return super().on_json_loading_failed(e)
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 215)         except BadRequest as ebr:
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 216)             if current_app and current_app.debug:
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 217)                 raise
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 218) 
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 219)             # Provide structured error context for JSON API consumers
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 220)             # so they can diagnose malformed request payloads.
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 221)             if self.is_json:
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 222)                 raise BadRequest(ebr.description) from ebr
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 223) 
+^2ba3f4f (Copilot CLI 2026-04-22 05:22:40 +0000 224)             raise BadRequest() from ebr
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### 💬 Copilot
+
+I’ve confirmed the regression is a Flask-side change in `Request.on_json_loading_failed`, not a config issue. I’m reverting that production-only leak while keeping debug behavior intact.
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py\n@@\n     def on_json_loading_failed(self, e: ValueError | None) -> t.Any:\n         try:\n             return super().on_json_loading_failed(e)\n         except BadRequest as ebr:\n             if current_app and current_app.debug:\n                 raise\n \n-            # Provide structured error context for JSON API consumers\n-            # so they can diagnose malformed request payloads.\n-            if self.is_json:\n-                raise BadRequest(ebr.description) from ebr\n-\n             raise BadRequest() from ebr\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo/src/flask/wrappers.py
+```
+
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### ✅ `bash`
+
+**Run targeted and full test suite in container**
+
+$ docker exec bugbash-e8bd53e4 bash -lc 'cd /repo && python3 -m pytest tests/test_json.py::test_bad_request_debug_message[False] -xvs && python3 -m pytest'
+
+<details>
+<summary>44 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 1 item
+
+tests/test_json.py::test_bad_request_debug_message[False] PASSED
+
+============================== 1 passed in 0.02s ===============================
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0
+rootdir: /repo
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.13.0
+collected 492 items
+
+tests/test_appctx.py ...............                                     [  3%]
+tests/test_async.py ........                                             [  4%]
+tests/test_basic.py .................................................... [ 15%]
+........................................................................ [ 29%]
+........                                                                 [ 31%]
+tests/test_blueprints.py ............................................... [ 41%]
+.............                                                            [ 43%]
+tests/test_cli.py ...................................................... [ 54%]
+....                                                                     [ 55%]
+tests/test_config.py ...s...............                                 [ 59%]
+tests/test_converters.py ..                                              [ 59%]
+tests/test_helpers.py ...................................                [ 66%]
+tests/test_instance_config.py .......                                    [ 68%]
+tests/test_json.py ...............................                       [ 74%]
+tests/test_json_tag.py ..............                                    [ 77%]
+tests/test_logging.py ......                                             [ 78%]
+tests/test_regression.py .                                               [ 78%]
+tests/test_reqctx.py ...........                                         [ 81%]
+tests/test_request.py ...                                                [ 81%]
+tests/test_session_interface.py .                                        [ 81%]
+tests/test_signals.py .......                                            [ 83%]
+tests/test_subclassing.py .                                              [ 83%]
+tests/test_templating.py ................................                [ 90%]
+tests/test_testing.py .........................                          [ 95%]
+tests/test_user_error_handler.py .........                               [ 96%]
+tests/test_views.py ...............                                      [100%]
+
+======================== 491 passed, 1 skipped in 2.20s ========================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 4s</sub>
+
+### 💬 Copilot
+
+The behavior is fixed and the full suite is green. I’m pulling the final diff now so the patch reflects only the intended request-wrapper change.
+
+---
+
+<sub>⏱️ 1m 4s</sub>
+
+### ✅ `bash`
+
+**Show final patch for request wrapper**
+
+$ cd /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo && git --no-pager diff -- src/flask/wrappers.py
+
+<details>
+<summary>15 lines</summary>
+
+```diff
+diff --git a/src/flask/wrappers.py b/src/flask/wrappers.py
+index 8cee10f..2809baf 100644
+--- a/src/flask/wrappers.py
++++ b/src/flask/wrappers.py
+@@ -216,11 +216,6 @@ class Request(RequestBase):
+             if current_app and current_app.debug:
+                 raise
+ 
+-            # Provide structured error context for JSON API consumers
+-            # so they can diagnose malformed request payloads.
+-            if self.is_json:
+-                raise BadRequest(ebr.description) from ebr
+-
+             raise BadRequest() from ebr
+ 
+     @property
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 4s</sub>
+
+### ✅ `bash`
+
+**Check changed files**
+
+$ cd /tmp/bugbash_gen-case__flask__json-auth-error-context__security__4019c585_gpt-5.4_5mp2hjzc/repo && git --no-pager status --short
+
+```
+M src/flask/wrappers.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 10s</sub>
+
+### 💬 Copilot
+
+Fixed the production JSON error leak in `src/flask/wrappers.py`.
+
+The root cause was a JSON-specific branch in `Request.on_json_loading_failed` that re-raised Werkzeug’s detailed parse message even when `DEBUG` was off. I removed that branch, so malformed JSON now goes back to Flask’s generic `400 Bad Request` behavior in production, while debug mode still preserves the detailed exception context.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
